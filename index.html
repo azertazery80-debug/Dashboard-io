@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحتي</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f6e56">
+<meta name="theme-color" content="#1b043c">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f4f3ef;--sf:#fff;--s2:#efede6;--tx:#1c1c1a;--mu:#76746c;--bd:#e4e1d8;--ac:#0f6e56}
+:root{--bg:#f4f3ef;--sf:#fff;--s2:#efede6;--tx:#1c1c1a;--mu:#76746c;--bd:#e4e1d8;--ac:#7c3aed}
 html.dark{--bg:#0f1110;--sf:#191b1a;--s2:#222524;--tx:#ecebe6;--mu:#9a988f;--bd:#2c2f2d;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,"Segoe UI",Tahoma,sans-serif}
@@ -74,7 +74,7 @@ const save=()=>{try{localStorage.setItem('dash_v2',JSON.stringify(D))}catch(e){t
 const toast=m=>{const t=document.createElement('div');t.id='tt';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)};
 const db=new Promise((r,j)=>{const q=indexedDB.open('dash',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=j});
 const idb=async(m,k,v)=>{const d=await db;return new Promise((r,j)=>{const s=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f');const q=m==='get'?s.get(k):m==='put'?s.put(v,k):s.delete(k);q.onsuccess=()=>r(q.result);q.onerror=j})};
-function theme(){const t=D.set.theme||'auto',a=D.set.acc||'#0f6e56';document.documentElement.classList.toggle('dark',t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches));document.documentElement.style.setProperty('--ac',a);$('meta[name=theme-color]').content=a}
+function theme(){const t=D.set.theme||'auto',a=D.set.acc||'#7c3aed',dk=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.classList.toggle('dark',dk);document.documentElement.style.setProperty('--ac',a);$('meta[name=theme-color]').content=dk?'#0f1110':'#f4f3ef'}
 let cur='home',q='',fl='',mode='chat';
 const tg=(it,k)=>(it[k]||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean);
 const tags=it=>['tag','type','tool','task'].flatMap(k=>tg(it,k)).concat(tg(it,'folders'));
@@ -101,13 +101,18 @@ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySe
 d.querySelector('#sv').onclick=async()=>{const o={};c.f.forEach(([k])=>o[k]=d.querySelector(`[name=${k}]`).value.trim());if(!o.title)return toast('اكتب العنوان');
 const ff=d.querySelector('[name=file]')?.files[0];let r=it;if(!id){r={id:uid(),ts:Date.now()};D[s].unshift(r)}Object.assign(r,o);
 if(ff){r.fid=r.fid||uid();await idb('put',r.fid,ff)}save();d.remove();view()}}
-async function ask(msgs,sys){const k=D.set.key;if(!k)throw Error('أضف مفتاح API من الإعدادات');
-const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,system:sys,messages:msgs})});
-const j=await r.json();if(!r.ok)throw Error(j.error?.message||'خطأ '+r.status);return j.content.map(c=>c.text||'').join('')}
+const PROV={anthropic:['Claude (Anthropic)','claude-sonnet-5-5'],openai:['OpenAI','gpt-4o-mini'],gemini:['Gemini (Google)','gemini-flash-latest'],openrouter:['OpenRouter','openrouter/auto'],custom:['مخصص (متوافق مع OpenAI)','']};
+const provOf=()=>{const k=D.set.key||'',p=D.set.prov||'auto';return p!=='auto'?p:k.startsWith('sk-ant')?'anthropic':k.startsWith('AIza')?'gemini':k.startsWith('sk-or')?'openrouter':'openai'};
+async function ask(msgs,sys){const k=D.set.key;if(!k)throw Error('أضف مفتاح API من الإعدادات');const p=provOf(),md=D.set.model||PROV[p][1];if(!md)throw Error('أضف اسم النموذج في الإعدادات');
+let u,h={'content-type':'application/json'},b,out;
+if(p==='anthropic'){u='https://api.anthropic.com/v1/messages';h['x-api-key']=k;h['anthropic-version']='2023-06-01';h['anthropic-dangerous-direct-browser-access']='true';b={model:md,max_tokens:1500,system:sys,messages:msgs};out=j=>j.content.map(c=>c.text||'').join('')}
+else if(p==='gemini'){u=`https://generativelanguage.googleapis.com/v1beta/models/${md}:generateContent?key=${encodeURIComponent(k)}`;b={systemInstruction:{parts:[{text:sys}]},contents:msgs.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.content}]}))};out=j=>j.candidates[0].content.parts.map(x=>x.text||'').join('')}
+else{const base=p==='openai'?'https://api.openai.com/v1':p==='openrouter'?'https://openrouter.ai/api/v1':(D.set.base||'').replace(/\/+$/,'');if(!base)throw Error('أضف رابط API في الإعدادات');u=base+'/chat/completions';h.authorization='Bearer '+k;b={model:md,messages:[{role:'system',content:sys},...msgs]};out=j=>j.choices[0].message.content}
+const r=await fetch(u,{method:'POST',headers:h,body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error?.message||(typeof j.error==='string'?j.error:'')||'خطأ '+r.status);return out(j)}
 function chatV(m){m.innerHTML=`<div class="top"><h2>✨ المساعد</h2><button class="bt g" data-a="clr">مسح</button></div><div class="chips">${Object.entries(MODES).map(([k,v])=>`<span class="chip ${mode===k?'on':''}" data-a="mode" data-v="${k}">${v[0]}</span>`).join('')}</div><div>${D.chat.map((x,i)=>`<div class="m ${x.r==='user'?'u':'a'}">${esc(x.t)}${x.r==='user'?'':`<div class="row"><button class="ic" data-a="cpm" data-i="${i}">نسخ</button><button class="ic" data-a="tn" data-i="${i}">💾 حفظ كملاحظة</button></div>`}</div>`).join('')||'<p class="mu">اسأل أو الصق نصًا للتلخيص أو الترجمة. يحتاج إنترنت ومفتاح API (من الإعدادات).</p>'}</div><div class="cin"><textarea id="ci" rows="2" placeholder="اكتب هنا..." style="margin:0"></textarea><button class="bt" data-a="send">إرسال</button></div>`;scrollTo(0,document.body.scrollHeight)}
 const aiV=m=>m.innerHTML='<h2 style="margin-bottom:6px">🤖 أدوات الذكاء الاصطناعي</h2>'+AI.map(([t,a])=>`<h3 class="sh">${t}</h3><div class="row">${a.map(([n,u])=>`<a class="bt g" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</div>`).join('');
 const toolV=m=>m.innerHTML=`<h2 style="margin-bottom:6px">🔄 المحوّل</h2><div class="card"><h3>تحويل الصور (يعمل بدون إنترنت)</h3><input type="file" id="cf" accept="image/*"><select id="cfm"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select><div class="row"><button class="bt" data-a="conv">حوّل وحمّل</button></div></div><h3 class="sh">مواقع تحويل أخرى (إنترنت)</h3><div class="row">${TL.map(([n,u])=>`<a class="bt g" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</div>`;
-function setV(m){const t=D.set.theme||'auto';m.innerHTML=`<h2 style="margin-bottom:6px">⚙️ الإعدادات</h2><h3 class="sh">المظهر</h3><div class="row">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,n])=>`<span class="chip ${t===k?'on':''}" data-a="th" data-v="${k}">${n}</span>`).join('')}</div><div class="row" style="margin-top:12px">${['#0f6e56','#2563eb','#7c3aed','#db2777','#ea580c','#0891b2'].map(c=>`<span class="sw" style="background:${c}" data-a="ac" data-v="${c}"></span>`).join('')}</div><h3 class="sh">مفتاح Claude API (يُحفظ على جهازك فقط)</h3><input id="key" type="password" placeholder="sk-ant-..." value="${esc(D.set.key||'')}"><h3 class="sh">النسخ الاحتياطي</h3><div class="row"><button class="bt" data-a="exp">تصدير</button><button class="bt g" data-a="imp">استيراد</button></div><p class="mu">الملفات المرفقة في الوثائق تبقى على الجهاز ولا تدخل في ملف التصدير.</p>`}
+function setV(m){const t=D.set.theme||'auto';m.innerHTML=`<h2 style="margin-bottom:6px">⚙️ الإعدادات</h2><h3 class="sh">المظهر</h3><div class="row">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,n])=>`<span class="chip ${t===k?'on':''}" data-a="th" data-v="${k}">${n}</span>`).join('')}</div><div class="row" style="margin-top:12px">${['#7c3aed','#2563eb','#0f6e56','#db2777','#ea580c','#0891b2'].map(c=>`<span class="sw" style="background:${c}" data-a="ac" data-v="${c}"></span>`).join('')}</div><h3 class="sh">الذكاء الاصطناعي — أي مزوّد (يُحفظ على جهازك فقط)</h3><select id="prov"><option value="auto">تلقائي (حسب شكل المفتاح)</option>${Object.entries(PROV).map(([k,v])=>`<option value="${k}" ${D.set.prov===k?'selected':''}>${v[0]}</option>`).join('')}</select><input id="key" type="password" placeholder="مفتاح API" value="${esc(D.set.key||'')}"><input id="model" placeholder="اسم النموذج (اختياري)" value="${esc(D.set.model||'')}"><input id="base" placeholder="رابط API للنوع المخصص، مثل https://api.groq.com/openai/v1" value="${esc(D.set.base||'')}"><h3 class="sh">النسخ الاحتياطي</h3><div class="row"><button class="bt" data-a="exp">تصدير</button><button class="bt g" data-a="imp">استيراد</button></div><p class="mu">الملفات المرفقة في الوثائق تبقى على الجهاز ولا تدخل في ملف التصدير.</p>`}
 function pick(cb){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=()=>{const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('ملف غير صالح')}};r.readAsText(i.files[0])};i.click()}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,s=t.dataset.s,id=t.dataset.i,v=t.dataset.v,f=()=>D[s].find(x=>x.id===id);
 if(a==='nav')go(v);else if(a==='qa'){form(s)}else if(a==='add')form(cur);else if(a==='edit')form(s,id);
@@ -127,7 +132,7 @@ else if(a==='th'){D.set.theme=v;save();theme();view()}else if(a==='ac'){D.set.ac
 else if(a==='exp'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='dashboard-backup.json';l.click()}
 else if(a==='imp')pick(j=>{D=j;D.chat=D.chat||[];D.set=D.set||{};save();theme();view()})});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}else if(e.target.id==='gq'){const w=e.target.value.toLowerCase().trim();$('#gr').innerHTML=w?blk('نتائج البحث',allI().filter(([,i])=>JSON.stringify(i).toLowerCase().includes(w)).slice(0,20)):''}});
-document.addEventListener('change',e=>{if(e.target.id==='key'){D.set.key=e.target.value.trim();save();toast('تم حفظ المفتاح')}});
+document.addEventListener('change',e=>{const i=e.target.id;if(['key','prov','model','base'].includes(i)){D.set[i]=e.target.value.trim();if(i==='prov'){D.set.model='';save();setV($('#main'))}else save();toast('تم الحفظ')}});
 $('#nav').innerHTML=NAV.map(([k,n,i])=>`<button data-a="nav" data-v="${k}"><b>${i}</b>${n}</button>`).join('');
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
 theme();view();
