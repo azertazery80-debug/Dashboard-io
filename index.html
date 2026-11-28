@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحتي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f6e56">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f3ef;--sf:#fff;--s2:#efede6;--tx:#1c1c1a;--mu:#76746c;--bd:#e4e1d8;--ac:#0f6e56}
+html.dark{--bg:#0f1110;--sf:#191b1a;--s2:#222524;--tx:#ecebe6;--mu:#9a988f;--bd:#2c2f2d;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:860px;margin:auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--sf);border-top:1px solid var(--bd);display:flex;gap:2px;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:0 0 auto;min-width:62px;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;padding:6px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button b{font-size:19px;font-weight:400}
+nav button.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent)}
+@media(min-width:900px){body{padding-right:210px}nav{inset:0 0 0 auto;width:210px;flex-direction:column;border-top:0;border-left:1px solid var(--bd);padding:18px 10px}nav button{flex-direction:row;font-size:14px;gap:10px;padding:10px 12px;min-width:0}.md{align-items:center!important}.md>div{border-radius:22px!important}}
+h1,h2,h3{margin:0}h2{font-size:20px}.sh{margin:18px 0 6px;font-size:15px;color:var(--mu)}
+.hero{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac),#6d28d9 55%));color:#fff;border-radius:24px;padding:20px;margin-bottom:14px}
+.hero h1{font-size:26px;margin:4px 0 14px}.hero input{background:#ffffff26;border:0;color:#fff}.hero input::placeholder{color:#ffffffbb}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tile b{font-size:24px;color:var(--ac)}.tile span{font-size:13px;color:var(--mu)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit;margin:4px 0}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:13px;margin:9px 0;box-shadow:0 1px 2px #0000000a}
+.card.dn h3{text-decoration:line-through;opacity:.5}
+.ct{display:flex;align-items:center;gap:8px}.ct h3{flex:1;font-size:16px}.ct input{width:20px;height:20px;margin:0}
+.card p{margin:5px 0;color:var(--mu);white-space:pre-wrap;word-break:break-word;font-size:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.bt{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:9px 15px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.bt.g{background:var(--s2);color:var(--tx)}
+.ic{border:0;background:var(--s2);color:var(--tx);border-radius:10px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.chip{border:1px solid var(--bd);background:var(--sf);border-radius:20px;padding:5px 13px;white-space:nowrap;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pill{font-size:12px;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);border-radius:10px;padding:1px 9px}
+.mu{color:var(--mu)}a{color:var(--ac)}
+.md{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.md>div{background:var(--sf);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px;max-height:92vh;overflow:auto}
+.m{padding:10px 13px;border-radius:16px;margin:7px 0;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.m.u{background:var(--ac);color:#fff;margin-left:auto}.m.a{background:var(--sf);border:1px solid var(--bd)}
+.cin{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 0}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--sf);outline:1px solid var(--bd);cursor:pointer}
+#tt{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;z-index:30;font-size:14px}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const uid=()=>Math.random().toString(36).slice(2,9),$=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sf=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const SEC={
+notes:{l:'ملاحظات',i:'📝',ck:'tag',f:[['title','العنوان'],['text','النص','a'],['tag','الوسم']]},
+todos:{l:'المهام',i:'✅',ck:'tag',f:[['title','المهمة'],['tag','الفئة']]},
+links:{l:'الروابط',i:'🔗',ck:'tag',f:[['title','العنوان'],['url','الرابط https://'],['tag','الفئة']]},
+docs:{l:'الوثائق',i:'📁',ck:'folders',f:[['title','اسم الوثيقة'],['type','النوع'],['folders','المجلدات (افصل بفاصلة، يمكن أكثر من مجلد)'],['url','رابط (اختياري)']]},
+prompts:{l:'البرومبتات',i:'💡',ck:'tool',f:[['title','العنوان'],['tool','الأداة (صور/صوت/نصوص/كود)'],['task','المهمة'],['text','نص البرومبت','a']]},
+contacts:{l:'جهات الاتصال',i:'👤',ck:'tag',f:[['title','الاسم'],['phone','الهاتف'],['email','الإيميل'],['maps','رابط Google Maps'],['tag','الفئة']]}};
+const NAV=[['home','الرئيسية','🏠'],...Object.entries(SEC).map(([k,v])=>[k,v.l,v.i]),['chat','المساعد','✨'],['ai','أدوات AI','🤖'],['tools','المحوّل','🔄'],['set','الإعدادات','⚙️']];
+const MODES={chat:['💬 دردشة','أنت مساعد شخصي ذكي. أجب بالعربية بإيجاز ووضوح.'],sum:['📄 تلخيص','لخّص المحتوى التالي بالعربية في نقاط واضحة مع أهم الأفكار.'],note:['🗂 تنظيم','رتّب الأفكار التالية في ملاحظة منظمة بعناوين ونقاط بالعربية.'],tr:['🌐 ترجمة','ترجم النص التالي: إن كان عربيًا فإلى الإنجليزية وإلا فإلى العربية.']};
+const AI=[['✍️ نصوص وبرمجة',[['Claude','https://claude.ai'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude Code','https://claude.com/claude-code']]],['🎨 صور وفيديو',[['Midjourney','https://www.midjourney.com'],['Ideogram','https://ideogram.ai'],['Leonardo','https://leonardo.ai'],['Runway','https://runwayml.com']]],['🔊 صوت وموسيقى',[['ElevenLabs','https://elevenlabs.io'],['Suno','https://suno.com']]],['📚 بحث ودراسة',[['Perplexity','https://www.perplexity.ai'],['NotebookLM','https://notebooklm.google.com']]],['📄 ملفات',[['Gamma (عروض)','https://gamma.app'],['Julius (إكسل)','https://julius.ai']]]];
+const TL=[['CloudConvert','https://cloudconvert.com'],['iLovePDF','https://www.ilovepdf.com'],['Smallpdf','https://smallpdf.com'],['Squoosh','https://squoosh.app']];
+const SEED=[['ملخص فيديو','نصوص','تلخيص','لخّص هذا الفيديو في 10 نقاط مع الأفكار الرئيسية والوقت التقريبي لكل جزء.'],['وصف صورة','صور','توليد صورة','صورة واقعية سينمائية لـ [الموضوع]، إضاءة ذهبية، تفاصيل عالية، نسبة 16:9.'],['إكسل ذكي','ملفات','إكسل','أنشئ جدول إكسل لتتبع [الموضوع] بأعمدة وصيغ جاهزة وتنسيق احترافي.'],['مراجعة كود','كود','مراجعة','راجع الكود التالي وأشر إلى الأخطاء والتحسينات الممكنة مع أمثلة.']];
+let D;try{D=JSON.parse(localStorage.getItem('dash_v2')||localStorage.getItem('dash_v1')||'{}')}catch(e){D={}}
+Object.keys(SEC).forEach(k=>D[k]=(D[k]||[]).map(x=>({id:uid(),ts:Date.now(),...x})));D.chat=D.chat||[];D.set=D.set||{};
+const save=()=>{try{localStorage.setItem('dash_v2',JSON.stringify(D))}catch(e){toast('تعذر الحفظ')}};
+const toast=m=>{const t=document.createElement('div');t.id='tt';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)};
+const db=new Promise((r,j)=>{const q=indexedDB.open('dash',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=j});
+const idb=async(m,k,v)=>{const d=await db;return new Promise((r,j)=>{const s=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f');const q=m==='get'?s.get(k):m==='put'?s.put(v,k):s.delete(k);q.onsuccess=()=>r(q.result);q.onerror=j})};
+function theme(){const t=D.set.theme||'auto',a=D.set.acc||'#0f6e56';document.documentElement.classList.toggle('dark',t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches));document.documentElement.style.setProperty('--ac',a);$('meta[name=theme-color]').content=a}
+let cur='home',q='',fl='',mode='chat';
+const tg=(it,k)=>(it[k]||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+const tags=it=>['tag','type','tool','task'].flatMap(k=>tg(it,k)).concat(tg(it,'folders'));
+const bt=(a,s,i,t)=>`<button class="ic" data-a="${a}" data-s="${s}" data-i="${i}">${t}</button>`;
+function card(s,it){const u=it.url||'';
+return `<div class="card${it.done?' dn':''}"><div class="ct">${s==='todos'?`<input type="checkbox" data-a="tg" data-s="${s}" data-i="${it.id}" ${it.done?'checked':''}>`:''}<h3>${esc(it.title)}</h3>${bt('pin',s,it.id,it.pin?'★':'☆')}</div>`+
+(it.text?`<p>${esc(it.text)}</p>`:'')+(u?`<p><a href="${esc(sf(u))}" target="_blank" rel="noopener">${esc(u.slice(0,60))}</a></p>`:'')+
+(s==='contacts'?`<div class="row">${it.phone?`<a class="bt" href="tel:${esc(it.phone)}">📞 ${esc(it.phone)}</a><a class="bt g" target="_blank" href="https://wa.me/${esc(it.phone.replace(/\D/g,''))}">واتساب</a>`:''}${it.email?`<a class="bt g" href="mailto:${esc(it.email)}">✉️ ${esc(it.email)}</a>`:''}${it.maps?`<a class="bt g" target="_blank" rel="noopener" href="${esc(sf(it.maps))}">📍 الخريطة</a>`:''}</div>`:'')+
+`<div class="row">${tags(it).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}<span style="flex:1"></span>${it.fid?bt('of',s,it.id,'📎 فتح'):''}${s==='prompts'?bt('cp',s,it.id,'نسخ'):''}${bt('edit',s,it.id,'✏️')}${bt('del',s,it.id,'🗑')}</div></div>`}
+const blk=(t,a)=>a.length?`<h3 class="sh">${t}</h3>`+a.map(([s,i])=>card(s,i)).join(''):'';
+const allI=()=>Object.keys(SEC).flatMap(s=>D[s].map(i=>[s,i]));
+function view(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur));const m=$('#main');
+if(cur==='home')home(m);else if(SEC[cur])sec(m);else({chat:chatV,ai:aiV,tools:toolV,set:setV})[cur](m)}
+function go(v){cur=v;q='';fl='';view();scrollTo(0,0)}
+function home(m){const h=new Date().getHours(),all=allI(),rec=[...all].sort((a,b)=>b[1].ts-a[1].ts).slice(0,5);
+m.innerHTML=`<div class="hero"><div style="opacity:.85;font-size:13px">${new Date().toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${h<12?'صباح الخير ☀️':h<18?'مرحبًا 👋':'مساء الخير 🌙'}</h1><input id="gq" placeholder="🔍 ابحث في كل شيء"></div><div id="gr"></div><div class="g">${Object.entries(SEC).map(([k,c])=>`<div class="tile" data-a="nav" data-v="${k}"><b>${D[k].length}</b><span>${c.i} ${c.l}</span></div>`).join('')}</div><div class="row"><button class="bt" data-a="qa" data-s="notes">+ ملاحظة</button><button class="bt g" data-a="qa" data-s="todos">+ مهمة</button><button class="bt g" data-a="qa" data-s="links">+ رابط</button></div>`+blk('✅ مهام مفتوحة',D.todos.filter(t=>!t.done).slice(0,5).map(t=>['todos',t]))+blk('⭐ المثبّتة',all.filter(([,i])=>i.pin).slice(0,6))+blk('🕘 آخر الإضافات',rec)}
+function sec(m){const c=SEC[cur],vs=[...new Set(D[cur].flatMap(i=>tg(i,c.ck)))];
+m.innerHTML=`<div class="top"><h2>${c.i} ${c.l}</h2><button class="bt" data-a="add">+ إضافة</button></div><input id="q" placeholder="🔍 بحث" value="${esc(q)}">${vs.length?`<div class="chips"><span class="chip ${fl?'':'on'}" data-a="chip" data-v="">الكل</span>${vs.map(v=>`<span class="chip ${fl===v?'on':''}" data-a="chip" data-v="${esc(v)}">${esc(v)}</span>`).join('')}</div>`:''}${cur==='prompts'?'<div class="row"><button class="bt g" data-a="ip">استيراد JSON</button></div>':''}<div id="lst"></div>`;list()}
+function list(){const s=cur,c=SEC[s];const a=D[s].filter(it=>(!q||JSON.stringify(it).toLowerCase().includes(q.toLowerCase()))&&(!fl||tg(it,c.ck).includes(fl))).sort((x,y)=>(y.pin?1:0)-(x.pin?1:0)||(x.done?1:0)-(y.done?1:0)||y.ts-x.ts);
+$('#lst').innerHTML=a.map(it=>card(s,it)).join('')||`<p class="mu" style="text-align:center;margin:30px 0">لا يوجد شيء بعد</p>${s==='prompts'&&!D[s].length?'<div class="row" style="justify-content:center"><button class="bt g" data-a="seed">تحميل أمثلة جاهزة</button></div>':''}`}
+function form(s,id){const c=SEC[s],it=id?D[s].find(x=>x.id===id):{},d=document.createElement('div');d.className='md';
+d.innerHTML=`<div><h3 style="margin-bottom:8px">${id?'تعديل':'إضافة'} — ${c.l}</h3>${c.f.map(([k,p,t])=>t?`<textarea name="${k}" rows="5" placeholder="${p}">${esc(it[k])}</textarea>`:`<input name="${k}" placeholder="${p}" value="${esc(it[k])}">`).join('')}${s==='docs'?'<p class="mu" style="margin:8px 0 0">أرفق ملفًا من جهازك (يُحفظ محليًا على الجهاز)</p><input type="file" name="file">':''}<div class="row"><button class="bt" id="sv">حفظ</button><button class="bt g" id="cl">إلغاء</button></div></div>`;
+document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove();
+d.querySelector('#sv').onclick=async()=>{const o={};c.f.forEach(([k])=>o[k]=d.querySelector(`[name=${k}]`).value.trim());if(!o.title)return toast('اكتب العنوان');
+const ff=d.querySelector('[name=file]')?.files[0];let r=it;if(!id){r={id:uid(),ts:Date.now()};D[s].unshift(r)}Object.assign(r,o);
+if(ff){r.fid=r.fid||uid();await idb('put',r.fid,ff)}save();d.remove();view()}}
+async function ask(msgs,sys){const k=D.set.key;if(!k)throw Error('أضف مفتاح API من الإعدادات');
+const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,system:sys,messages:msgs})});
+const j=await r.json();if(!r.ok)throw Error(j.error?.message||'خطأ '+r.status);return j.content.map(c=>c.text||'').join('')}
+function chatV(m){m.innerHTML=`<div class="top"><h2>✨ المساعد</h2><button class="bt g" data-a="clr">مسح</button></div><div class="chips">${Object.entries(MODES).map(([k,v])=>`<span class="chip ${mode===k?'on':''}" data-a="mode" data-v="${k}">${v[0]}</span>`).join('')}</div><div>${D.chat.map((x,i)=>`<div class="m ${x.r==='user'?'u':'a'}">${esc(x.t)}${x.r==='user'?'':`<div class="row"><button class="ic" data-a="cpm" data-i="${i}">نسخ</button><button class="ic" data-a="tn" data-i="${i}">💾 حفظ كملاحظة</button></div>`}</div>`).join('')||'<p class="mu">اسأل أو الصق نصًا للتلخيص أو الترجمة. يحتاج إنترنت ومفتاح API (من الإعدادات).</p>'}</div><div class="cin"><textarea id="ci" rows="2" placeholder="اكتب هنا..." style="margin:0"></textarea><button class="bt" data-a="send">إرسال</button></div>`;scrollTo(0,document.body.scrollHeight)}
+const aiV=m=>m.innerHTML='<h2 style="margin-bottom:6px">🤖 أدوات الذكاء الاصطناعي</h2>'+AI.map(([t,a])=>`<h3 class="sh">${t}</h3><div class="row">${a.map(([n,u])=>`<a class="bt g" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</div>`).join('');
+const toolV=m=>m.innerHTML=`<h2 style="margin-bottom:6px">🔄 المحوّل</h2><div class="card"><h3>تحويل الصور (يعمل بدون إنترنت)</h3><input type="file" id="cf" accept="image/*"><select id="cfm"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select><div class="row"><button class="bt" data-a="conv">حوّل وحمّل</button></div></div><h3 class="sh">مواقع تحويل أخرى (إنترنت)</h3><div class="row">${TL.map(([n,u])=>`<a class="bt g" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</div>`;
+function setV(m){const t=D.set.theme||'auto';m.innerHTML=`<h2 style="margin-bottom:6px">⚙️ الإعدادات</h2><h3 class="sh">المظهر</h3><div class="row">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,n])=>`<span class="chip ${t===k?'on':''}" data-a="th" data-v="${k}">${n}</span>`).join('')}</div><div class="row" style="margin-top:12px">${['#0f6e56','#2563eb','#7c3aed','#db2777','#ea580c','#0891b2'].map(c=>`<span class="sw" style="background:${c}" data-a="ac" data-v="${c}"></span>`).join('')}</div><h3 class="sh">مفتاح Claude API (يُحفظ على جهازك فقط)</h3><input id="key" type="password" placeholder="sk-ant-..." value="${esc(D.set.key||'')}"><h3 class="sh">النسخ الاحتياطي</h3><div class="row"><button class="bt" data-a="exp">تصدير</button><button class="bt g" data-a="imp">استيراد</button></div><p class="mu">الملفات المرفقة في الوثائق تبقى على الجهاز ولا تدخل في ملف التصدير.</p>`}
+function pick(cb){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=()=>{const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('ملف غير صالح')}};r.readAsText(i.files[0])};i.click()}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,s=t.dataset.s,id=t.dataset.i,v=t.dataset.v,f=()=>D[s].find(x=>x.id===id);
+if(a==='nav')go(v);else if(a==='qa'){form(s)}else if(a==='add')form(cur);else if(a==='edit')form(s,id);
+else if(a==='pin'){f().pin=!f().pin;save();view()}else if(a==='tg'){f().done=t.checked;save();view()}
+else if(a==='del'){if(confirm('حذف؟')){const x=f();if(x.fid)idb('del',x.fid);D[s]=D[s].filter(y=>y.id!==id);save();view()}}
+else if(a==='cp'){navigator.clipboard.writeText(f().text||'');toast('تم النسخ')}
+else if(a==='of'){const b=await idb('get',f().fid);if(!b)return toast('الملف غير موجود');const l=document.createElement('a');l.href=URL.createObjectURL(b);l.target='_blank';l.click()}
+else if(a==='chip'){fl=v;view()}else if(a==='seed'){SEED.forEach(([title,tool,task,text])=>D.prompts.push({id:uid(),ts:Date.now(),title,tool,task,text}));save();view()}
+else if(a==='ip')pick(j=>{(Array.isArray(j)?j:[]).forEach(p=>p.title&&D.prompts.push({id:uid(),ts:Date.now(),title:p.title,tool:p.tool||'',task:p.task||'',text:p.text||''}));save();view()})
+else if(a==='mode'){mode=v;view()}else if(a==='clr'){D.chat=[];save();view()}
+else if(a==='cpm'){navigator.clipboard.writeText(D.chat[+id].t);toast('تم النسخ')}
+else if(a==='tn'){const x=D.chat[+id].t;D.notes.unshift({id:uid(),ts:Date.now(),title:x.slice(0,40),text:x,tag:'المساعد'});save();toast('حُفظت في الملاحظات')}
+else if(a==='send'){const x=$('#ci').value.trim();if(!x)return;D.chat.push({r:'user',t:x});save();view();
+try{let ms=mode==='chat'?D.chat.slice(-10).map(y=>({role:y.r,content:y.t})):[{role:'user',content:x}];while(ms[0].role!=='user')ms.shift();D.chat.push({r:'assistant',t:await ask(ms,MODES[mode][1])});save();view()}catch(er){D.chat.pop();save();view();$('#ci').value=x;toast('⚠️ '+er.message)}}
+else if(a==='conv'){const ff=$('#cf').files[0];if(!ff)return toast('اختر صورة');const fm=$('#cfm').value,im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');if(fm==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0);c.toBlob(b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=ff.name.replace(/\.[^.]+$/,'')+'.'+fm.split('/')[1].replace('jpeg','jpg');l.click()},fm,.92)};im.src=URL.createObjectURL(ff)}
+else if(a==='th'){D.set.theme=v;save();theme();view()}else if(a==='ac'){D.set.acc=v;save();theme()}
+else if(a==='exp'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='dashboard-backup.json';l.click()}
+else if(a==='imp')pick(j=>{D=j;D.chat=D.chat||[];D.set=D.set||{};save();theme();view()})});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}else if(e.target.id==='gq'){const w=e.target.value.toLowerCase().trim();$('#gr').innerHTML=w?blk('نتائج البحث',allI().filter(([,i])=>JSON.stringify(i).toLowerCase().includes(w)).slice(0,20)):''}});
+document.addEventListener('change',e=>{if(e.target.id==='key'){D.set.key=e.target.value.trim();save();toast('تم حفظ المفتاح')}});
+$('#nav').innerHTML=NAV.map(([k,n,i])=>`<button data-a="nav" data-v="${k}"><b>${i}</b>${n}</button>`).join('');
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+theme();view();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
